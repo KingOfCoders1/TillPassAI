@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="uz" class="high-contrast" style="--scale: 1;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c2145">
+  <title>TILPASS AI — Язык без границ</title>
+  <meta name="description" content="Многоязычная коммуникация в общественных учреждениях. Демонстрационная версия для хакатона.">
+  <style>
+    :root {
+      --bg: #08152c;
+      --surface: #0f2346;
+      --surface-2: #15315f;
+      --text: #eef4ff;
+      --muted: #a7bddc;
+      --mint: #2ee6b5;
+      --blue: #4ea1ff;
+      --violet: #9d7bff;
+      --danger: #ff5c77;
+      --border: rgba(255, 255, 255, .14);
+      --radius: 16px;
+    }
+
+    html.low-contrast {
+      --bg: #121c2d;
+      --surface: #1b2a42;
+      --surface-2: #243654;
+      --border: rgba(255, 255, 255, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: calc(16px * var(--scale, 1));
+      background: radial-gradient(circle at 15% 0%, #143263, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 21, 44, .82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navin {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      border: 0;
+    }
+
+    .brandmark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--mint), var(--blue));
+    }
+
+    .navlinks { display: flex; gap: 6px; flex-wrap: wrap; margin-right: auto; }
+
+    .navlinks button {
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: .9rem;
+    }
+
+    .navlinks button.active,
+    .navlinks button:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .nav-count {
+      background: var(--mint);
+      color: #052019;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .tools { display: flex; align-items: center; gap: 8px; }
+
+    .ghost, .formselect, .profile-button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: .88rem;
+    }
+
+    .profile-button { display: inline-flex; align-items: center; gap: 8px; }
+    .profile-button span {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--mint); color: #052019; font-weight: 700;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .9fr;
+      gap: 28px;
+      padding: 48px 0 28px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(46, 230, 181, .12); color: var(--mint); font-size: .85rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+
+    h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; margin: 14px 0; }
+    h1 em { font-style: normal; color: var(--mint); }
+    .hero p { color: var(--muted); line-height: 1.6; }
+
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .btn {
+      border: 0; border-radius: 12px; padding: 12px 18px;
+      font-weight: 700; cursor: pointer; font-size: .95rem;
+    }
+    .btn.mint { background: var(--mint); color: #04221a; }
+    .btn.dark-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    .hero-demo { position: relative; }
+    .mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .mini-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .badge { background: var(--surface-2); padding: 4px 8px; border-radius: 8px; font-size: .78rem; }
+    .mock-title { font-weight: 700; font-size: 1.1rem; }
+    .tiny { color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
+    .mini-msg {
+      background: var(--surface-2); padding: 10px 12px; border-radius: 12px; margin-bottom: 8px;
+    }
+    .mini-msg small { display: block; color: var(--muted); font-size: .72rem; margin-bottom: 3px; }
+    .mini-msg.translate { border-left: 3px solid var(--mint); }
+
+    .wave { display: flex; align-items: center; gap: 4px; margin-top: 12px; color: var(--muted); font-size: .82rem; }
+    .wave i { font-style: normal; color: var(--mint); }
+    .wave b { display: inline-block; width: 4px; border-radius: 99px; background: var(--mint); }
+
+    .float-tag, .hero-note {
+      display: inline-block; margin-top: 10px; margin-right: 8px;
+      font-size: .82rem; color: var(--muted);
+    }
+
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 34px; }
+    .metric, .card, .notice {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .metric { display: flex; align-items: center; gap: 14px; padding: 16px; }
+    .metric strong { display: block; font-size: 1.4rem; }
+    .metric span { color: var(--muted); font-size: .9rem; }
+
+    .section { margin: 34px 0; }
+    .sectionhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+    .sectionhead p { margin: 4px 0 0; color: var(--muted); }
+    .chip {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 14px; cursor: pointer;
+    }
+
+    .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { padding: 18px; text-align: left; color: var(--text); }
+    .card p { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+
+    .tile-icon, .module-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: grid; place-items: center; font-weight: 800;
+      background: var(--surface-2); margin-bottom: 12px;
+    }
+    .module-icon.teal { color: var(--mint); }
+    .module-icon.blue { color: var(--blue); }
+    .module-icon.violet { color: var(--violet); }
+    .module-icon.danger { color: var(--danger); }
+
+    .notice { padding: 14px 18px; color: var(--muted); font-size: .92rem; }
+
+    .tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .tool-card { cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+    .tool-card:hover { transform: translateY(-2px); border-color: var(--mint); }
+    .tool-open { display: inline-block; margin-top: 8px; color: var(--mint); font-weight: 700; font-size: .88rem; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin: 28px 0;
+    }
+    .panel textarea, .panel input {
+      width: 100%; padding: 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      margin: 10px 0;
+    }
+
+    .footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0; color: var(--muted); font-size: .88rem; }
+    .footerin { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    #toast {
+      position: fixed; right: 20px; bottom: 20px;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--mint);
+      padding: 12px 16px; border-radius: 12px; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    #toast.show { opacity: 1; }
+
+    @media (max-width: 860px) {
+      .hero, .how, .tool-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="nav">
+      <div class="wrap navin">
+        <button class="brand" style="background:transparent;padding:0;color:inherit" data-nav="home" aria-label="TILPASS AI">
+          <span class="brandmark" aria-hidden="true"></span>
+          <span>TILPASS <small>AI</small></span>
+        </button>
+        <nav class="navlinks" aria-label="Navigatsiya">
+          <button data-nav="home" class="active">Bosh sahifa</button>
+          <button data-nav="tools">Vositalar</button>
+          <button data-nav="heritage">Tarixiy obidalar</button>
+          <button data-nav="laws">Qonunlar</button>
+          <button data-nav="traditions">Urf-odatlar</button>
+          <button data-nav="qr">Muloqot</button>
+          <button data-nav="inbox">Murojaatlarim <span id="unreadMark" class="nav-count" hidden>0</span></button>
+        </nav>
+        <div class="tools">
+          <button id="fontSize" class="ghost" title="Matnni kattalashtirish">A+</button>
+          <button id="contrast" class="ghost" title="Kontrast">◐</button>
+          <select class="formselect" id="lang">
+            <option value="ru">Русский</option>
+            <option value="uz" selected>O‘zbekcha</option>
+            <option value="en">English</option>
+          </select>
+          <button class="profile-button" data-nav="profile" title="Profil">
+            <span>O</span><b>Oyatillo Ochilov</b>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap" id="view"></main>
+
+    <footer class="footer">
+      <div class="wrap footerin">
+        <div>
+          <strong>TILPASS AI</strong> · Davlat xizmatlarining til bo‘yicha qulayligi<br>
+          Mustaqil hakaton prototipi. Muassasalarning rasmiy tizimi emas.
+        </div>
+        <div>Sinov murojaatlari 7 kungacha mavjud.</div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const state = {
+      route: 'home',
+      lang: 'uz',
+      scale: 1,
+      messages: [
+        { id: 1, from: 'Toshkent aeroporti', text: 'Pasport bo‘yicha murojaatingiz qabul qilindi (demo).', unread: true }
+      ]
+    };
+
+    const routesMeta = {
+      home: 'Bosh sahifa',
+      tools: 'Barcha vositalar',
+      heritage: 'Tarixiy obidalar',
+      laws: 'Jamoat tartibi va qonunlar',
+      traditions: 'Hududlar va urf-odatlar',
+      live: 'Jonli tarjimon',
+      sos: 'Smart SOS',
+      offline: 'Oflayn rejim',
+      guide: 'Aqlli gid',
+      analytics: 'Aqlli tahlil',
+      qr: 'Muloqot (QR xona)',
+      inbox: 'Murojaatlarim',
+      profile: 'Profil'
+    };
+
+    const homeTemplate = `
+      <section class="hero">
+        <div>
+          <span class="pill"><span class="dot"></span>Ko‘p tilli jamoat xavfsizligi</span>
+          <h1>Til <em>to‘siq</em> bo‘lmasligi kerak.</h1>
+          <p>Jamoat muassasalariga o‘z tilingizda murojaat qiling. TILPASS fuqarolar va xodimlarni tez, tushunarli va qulay tarzda bog‘laydi.</p>
+          <div class="actions">
+            <button class="btn mint" data-nav="qr">Muloqotni boshlash</button>
+            <button class="btn dark-outline" data-nav="qr">Suhbatdoshni taklif qilish</button>
+          </div>
+        </div>
+        <div class="hero-demo">
+          <div class="mini">
+            <div class="mini-head"><span>✈ &nbsp; Toshkent aeroporti</span><span class="badge">Demo</span></div>
+            <div class="mock-title">Til ko‘prigi</div>
+            <div class="tiny">English · O‘zbekcha</div>
+            <div class="mini-msg"><small>ENGLISH · Fuqaro</small>I have lost my passport.</div>
+            <div class="mini-msg translate"><small>O‘ZBEKCHA · Tarjima</small>Pasportimni yo‘qotdim.</div>
+            <div class="wave">
+              <i>●</i>
+              <b style="height:12px"></b><b style="height:25px"></b><b style="height:17px"></b>
+              <b style="height:33px"></b><b style="height:25px"></b><b style="height:13px"></b>
+              <b style="height:31px"></b><b style="height:19px"></b><b style="height:27px"></b>
+              <b style="height:12px"></b><b style="height:22px"></b><b style="height:14px"></b>
+              <span>Ovoz → matn</span>
+            </div>
+          </div>
+          <span class="float-tag">✓ Har tilda tushunarli</span>
+          <span class="hero-note">Ilova yuklamasdan · QR orqali</span>
+        </div>
+      </section>
+
+      <div class="metrics">
+        <div class="metric"><span class="tile-icon">文</span><div><strong>3</strong><span>Interfeys tili</span></div></div>
+        <div class="metric"><span class="tile-icon">QR</span><div><strong>1</strong><span>Skan — bevosita kirish</span></div></div>
+      </div>
+
+      <section class="section">
+        <div class="sectionhead"><div><h2>TILPASS qanday ishlaydi</h2></div></div>
+        <div class="how">
+          <article class="card"><div class="tile-icon">▦</div><h3>QR-kodni skanerlang</h3><p>QR orqali muloqot xonasiga qo‘shiling.</p></article>
+          <article class="card"><div class="tile-icon">文</div><h3>O‘z tilingizda gapiring</h3><p>Tayyor iborani tanlang yoki matn kiriting, imkon bo‘lsa ovozdan foydalaning.</p></article>
+          <article class="card"><div class="tile-icon">✓</div><h3>Javob oling</h3><p>Xodim demo sessiyada murojaatni ko‘radi va javob beradi.</p></article>
+        </div>
+      </section>
+
+      <div class="notice">Demo: pasport, tibbiy yoki boshqa shaxsiy ma’lumotlarni yubormang. Tizim haqiqiy xizmatlarga ulanmagan.</div>
+
+      <section class="section">
+        <div class="sectionhead">
+          <div><h2>TILPASS vositalari</h2><p>Xavfsiz va qulay muloqot uchun raqamli yordam.</p></div>
+          <button class="chip" data-nav="tools">Barcha vositalar</button>
+        </div>
+        <div class="tool-grid">
+          <button class="card tool-card" data-nav="heritage"><div class="module-icon teal">▥</div><h3>Tarixiy obidalar</h3><p>O‘zbekiston obidalari, rasmlar, manzillar va xarita.</p><span class="tool-open">Ochish</span></button>
+          <button class="card tool-card" data-nav="laws"><div class="module-icon blue">§</div><h3>Jamoat tartibi va qonunlar</h3><p>Qoidalar, moddalar va ma’muriy jarimalar.</p><span class="tool-open">Ochish</span></button>
+          <button class="card tool-card" data-nav="traditions"><div class="module-icon violet">◈</div><h3>Hududlar va urf-odatlar</h3><p>O‘zbekistonning barcha 14 hududi urf-odatlari.</p><span class="tool-open">Ochish</span></button>
+          <button class="card tool-card" data-nav="live"><div class="module-icon teal">文</div><h3>Jonli tarjimon</h3><p>Turli tillarda suhbat, ovoz va tinglash.</p><span class="tool-open">Ochish</span></button>
+          <button class="card tool-card" data-nav="sos"><div class="module-icon danger">SOS</div><h3>Smart SOS</h3><p>Tezkor kontaktlar va ustuvor demo murojaat.</p><span class="tool-open">Ochish</span></button>
+          <button class="card tool-card" data-nav="offline"><div class="module-icon blue">▤</div><h3>Oflayn rejim</h3><p>Birinchi yuklashdan keyin internetsiz iboralar.</p><span class="tool-open">Ochish</span></button>
+          <button class="card tool-card" data-nav="guide"><div class="module-icon violet">◎</div><h3>Aqlli gid</h3><p>Kerakli muassasa va iboralarni toping.</p><span class="tool-open">Ochish</span></button>
+          <button class="card tool-card" data-nav="analytics"><div class="module-icon teal">▥</div><h3>Aqlli tahlil</h3><p>Sessiyangizdagi demo murojaatlar statistikasi.</p><span class="tool-open">Ochish</span></button>
+          <button class="card tool-card" data-nav="qr"><div class="module-icon blue">QR</div><h3>Muloqot</h3><p>2–3 ishtirokchili avtomatik tarjimali QR xona.</p><span class="tool-open">Ochish</span></button>
+        </div>
+      </section>
+    `;
+
+    const view = document.getElementById('view');
+    const toast = document.getElementById('toast');
+    const unreadMark = document.getElementById('unreadMark');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function updateUnread() {
+      const count = state.messages.filter(m => m.unread).length;
+      unreadMark.textContent = count;
+      unreadMark.hidden = count === 0;
+    }
+
+    function render() {
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.classList.toggle('active', el.dataset.nav === state.route);
+      });
+
+      if (state.route === 'home') {
+        view.innerHTML = homeTemplate;
+        return;
+      }
+
+      const title = routesMeta[state.route] || 'TILPASS AI';
+      const extra = state.route === 'inbox'
+        ? state.messages.map(m => `<div class="mini-msg"><strong>${m.from}</strong><div>${m.text}</div></div>`).join('')
+        : `
+          <textarea id="demoInput" rows="3" placeholder="Demo murojaat matnini kiriting..."></textarea>
+          <button class="btn mint" id="sendDemo">Yuborish (demo)</button>
+        `;
+
+      view.innerHTML = `
+        <section class="panel">
+          <button class="chip" data-nav="home">← Bosh sahifa</button>
+          <h2 style="margin-top:14px">${title}</h2>
+          <p style="color:var(--muted)">Локальный демо-модуль прототипа TILPASS AI (язык: ${state.lang}).</p>
+          ${extra}
+        </section>
+      `;
+
+      const sendBtn = document.getElementById('sendDemo');
+      if (sendBtn) {
+        sendBtn.addEventListener('click', () => {
+          const text = document.getElementById('demoInput').value.trim();
+          if (!text) return showToast('Matn kiriting');
+          state.messages.unshift({ id: Date.now(), from: title, text, unread: true });
+          updateUnread();
+          document.getElementById('demoInput').value = '';
+          showToast('Demo murojaat saqlandi');
+        });
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const navBtn = e.target.closest('[data-nav]');
+      if (!navBtn) return;
+      state.route = navBtn.dataset.nav;
+      if (state.route === 'inbox') state.messages.forEach(m => (m.unread = false));
+      updateUnread();
+      render();
+    });
+
+    document.getElementById('fontSize').addEventListener('click', () => {
+      state.scale = state.scale >= 1.25 ? 1 : +(state.scale + 0.1).toFixed(2);
+      document.documentElement.style.setProperty('--scale', state.scale);
+      showToast(`Masshtab: ${Math.round(state.scale * 100)}%`);
+    });
+
+    document.getElementById('contrast').addEventListener('click', () => {
+      document.documentElement.classList.toggle('low-contrast');
+      showToast('Kontrast rejimi o‘zgartirildi');
+    });
+
+    document.getElementById('lang').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      document.documentElement.lang = state.lang;
+      showToast(`Til: ${state.lang.toUpperCase()}`);
+    });
+
+    updateUnread();
+    render();
+  </script>
+</body>
+</html>
